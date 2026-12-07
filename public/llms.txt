@@ -1,0 +1,31 @@
+# Digital Daily Planners
+
+> DigitalDailyPlanners.com is an online marketplace where independent creators sell digital planners, digital journals, digital stickers, Notion templates and Canva templates. Buyers download instantly after secure Stripe checkout. Planners are hyperlinked PDFs for tablet note-taking apps such as GoodNotes, Notability, Noteshelf, Samsung Notes, Xodo and Zinnia, and for e-ink tablets like reMarkable, Kindle Scribe and Boox.
+
+## Key facts
+- What it is: a marketplace for digital planners and planner templates (buy and sell).
+- Delivery: instant digital download from the buyer's Library; files are kept in private storage and delivered through download links that expire after 5 minutes. Notion/Canva templates are delivered as duplicate links after purchase.
+- Payments: Stripe Checkout; sellers are paid through Stripe Connect.
+- Seller plans (USD): Starter $0/month with a 10% platform fee and up to 10 listings; Pro $12/month with a 5% fee and up to 100 listings; Studio $29/month with a 0% platform fee and unlimited listings. Card processing of 2.9% + 30¢ applies to paid sales on every plan.
+- Accepted seller uploads: PDF, PNG, JPG, WEBP, ZIP, .goodnotes, .nbn (Notability), .nsbx (Noteshelf); file size limit 100 MB (Starter), 500 MB (Pro), 2 GB (Studio).
+- Search filters: compatible app, dated vs. undated, hyperlinked, price, rating, category.
+- Reviews: only verified buyers can leave reviews.
+
+## Shop
+- [Digital planners](https://digitaldailyplanners.com/c/digital-planners): all-in-one hyperlinked planners
+- [Daily planners](https://digitaldailyplanners.com/c/daily-planners)
+- [Weekly planners](https://digitaldailyplanners.com/c/weekly-planners)
+- [Budget planners](https://digitaldailyplanners.com/c/budget-planners)
+- [Student planners](https://digitaldailyplanners.com/c/student-planners)
+- [Digital stickers](https://digitaldailyplanners.com/c/stickers)
+- [Notion templates](https://digitaldailyplanners.com/c/notion-templates)
+- [Canva templates](https://digitaldailyplanners.com/c/canva-templates)
+
+## Sell
+- [Sell digital planners](https://digitaldailyplanners.com/sell): seller features and how payouts work
+- [Seller pricing](https://digitaldailyplanners.com/pricing): Starter, Pro and Studio plans
+
+## Guides
+- [How to use a digital planner](https://digitaldailyplanners.com/guides/how-to-use-a-digital-planner): importing into GoodNotes, Notability and Samsung Notes; using hyperlinks
+- [How to sell digital planners](https://digitaldailyplanners.com/guides/how-to-sell-digital-planners): niche, file testing, pricing and listing tips
+- [FAQ](https://digitaldailyplanners.com/faq): downloads, compatibility, refunds, fees, payouts and file security

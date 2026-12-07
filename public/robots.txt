@@ -1,0 +1,26 @@
+# Digital Daily Planners
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /library
+Disallow: /auth
+Disallow: /favorites
+Disallow: /search?*page=
+
+# AI search & answer engines are welcome (GEO)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://digitaldailyplanners.com/sitemap.xml
