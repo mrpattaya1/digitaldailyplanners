@@ -24,8 +24,8 @@ const urls = [
 ];
 
 async function fromDb() {
-  const url = process.env.VITE_SUPABASE_URL;
-  const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  const url = process.env.VITE_SUPABASE_URL || "https://brxjlvqezodcvrvdmner.supabase.co";
+  const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || "sb_publishable_mYQSs3-BSs2aLP227eCJag_WdsIX0Lp";
   if (!url || !key) return [];
   const headers = { apikey: key, Authorization: `Bearer ${key}` };
   const out = [];
