@@ -93,7 +93,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trending */}
+      {/* Trending — or a launch invitation while the marketplace is empty */}
+      {!trending.isLoading && !trending.data?.items.length ? (
+        <section className="container py-10">
+          <div className="rounded-[2rem] border-2 border-dashed p-8 text-center md:p-12">
+            <p className="text-sm font-bold uppercase tracking-widest text-primary">Now open for creators</p>
+            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">Be one of our first sellers</h2>
+            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+              We're opening the doors. Open your shop free today, list your planners, and get featured as a founding creator.
+            </p>
+            <Button asChild size="lg" className="mt-6"><Link to="/sell">Open your shop <ArrowRight /></Link></Button>
+          </div>
+        </section>
+      ) : (
       <section className="container py-10" aria-labelledby="trend-h">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
@@ -104,8 +116,10 @@ export default function Home() {
         </div>
         <ProductGrid products={trending.data?.items ?? []} loading={trending.isLoading} />
       </section>
+      )}
 
       {/* 2027 editorial band */}
+      {(fresh.isLoading || (fresh.data?.items.length ?? 0) > 0) && (
       <section className="container py-10">
         <div className="grid gap-8 overflow-hidden rounded-[2rem] bg-sage p-6 md:grid-cols-[1fr_2fr] md:p-10">
           <div className="flex flex-col justify-center gap-4">
@@ -116,8 +130,10 @@ export default function Home() {
           <ProductGrid products={fresh.data?.items ?? []} loading={fresh.isLoading} />
         </div>
       </section>
+      )}
 
       {/* Featured shops */}
+      {(shops.data?.length ?? 0) > 0 && (
       <section className="container py-10" aria-labelledby="shops-h">
         <h2 id="shops-h" className="mb-6 text-3xl font-semibold">Shops we love</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -137,6 +153,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      )}
 
       {/* How it works */}
       <section className="container py-12" aria-labelledby="how-h">
