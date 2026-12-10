@@ -34,11 +34,12 @@ export default function Search() {
   const minRating = Number(params.get("rating") ?? 0) || undefined;
   const sort = (params.get("sort") as SortId) || "relevance";
   const page = Math.max(1, Number(params.get("page") ?? 1));
+  const by = (params.get("by") as "originals" | "creators" | null) ?? undefined;
 
   const query = useQuery({
     queryKey: ["search", catSlug, params.toString()],
     queryFn: () =>
-      searchProducts({ q, category: category?.slug, apps, dated, maxPrice: maxPrice ? Number(maxPrice) : undefined, free, hyperlinked, minRating, sort, page, limit: PAGE }),
+      searchProducts({ q, seller: by, category: category?.slug, apps, dated, maxPrice: maxPrice ? Number(maxPrice) : undefined, free, hyperlinked, minRating, sort, page, limit: PAGE }),
     placeholderData: keepPreviousData,
   });
 
@@ -57,7 +58,7 @@ export default function Search() {
       (cur.includes(a) ? cur.filter((x) => x !== a) : [...cur, a]).forEach((x) => p.append("app", x));
     });
   const setOne = (k: string, v: string) => update((p) => (v ? p.set(k, v) : p.delete(k)));
-  const activeCount = apps.length + (dated ? 1 : 0) + (maxPrice ? 1 : 0) + (free ? 1 : 0) + (hyperlinked ? 1 : 0) + (minRating ? 1 : 0);
+  const activeCount = (by ? 1 : 0) + apps.length + (dated ? 1 : 0) + (maxPrice ? 1 : 0) + (free ? 1 : 0) + (hyperlinked ? 1 : 0) + (minRating ? 1 : 0);
 
   const title = category ? category.name : q ? `“${q}”` : "All digital planners & templates";
   const path = category ? `/c/${category.slug}` : `/search${q ? `?q=${encodeURIComponent(q)}` : ""}`;
@@ -66,6 +67,11 @@ export default function Search() {
 
   const filters = (
     <div className="space-y-7">
+      <FilterGroup title="Sold by">
+        {[["", "Everyone"], ["originals", "Digital Daily Planners Originals"], ["creators", "Independent creators"]].map(([v, l]) => (
+          <Radio key={v} name="by" checked={(by ?? "") === v} onChange={() => setOne("by", v)} label={l} />
+        ))}
+      </FilterGroup>
       <FilterGroup title="Category">
         <ul className="space-y-1 text-sm">
           <li><Link to={`/search${q ? `?q=${encodeURIComponent(q)}` : ""}`} className={cn("block rounded-lg px-2 py-1 hover:bg-muted", !category && "font-bold")}>All categories</Link></li>
@@ -142,7 +148,7 @@ export default function Search() {
           </Button>
           <p className="text-sm text-muted-foreground" aria-live="polite">{query.isLoading ? "Searching…" : `${total.toLocaleString()} results`}</p>
           {activeCount > 0 && (
-            <button onClick={() => update((p) => ["app", "dated", "max", "free", "linked", "rating"].forEach((k) => p.delete(k)))} className="text-sm font-semibold underline underline-offset-4">Clear filters</button>
+            <button onClick={() => update((p) => ["by", "app", "dated", "max", "free", "linked", "rating"].forEach((k) => p.delete(k)))} className="text-sm font-semibold underline underline-offset-4">Clear filters</button>
           )}
           <label className="ml-auto flex items-center gap-2 text-sm">
             <span className="hidden sm:inline">Sort by</span>

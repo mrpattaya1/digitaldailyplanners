@@ -5,7 +5,7 @@ import { DEMO_PLANS, DEMO_PRODUCTS, DEMO_SHOPS, demoReviews } from "@/data/demo"
 import type { SortId } from "@/data/catalog";
 
 export const PRODUCT_COLS =
-  "id, shop_id, slug, title, description, price_cents, currency, category, compatible_apps, formats, planner_year, dated, week_start, orientation, hyperlinked, page_count, tags, cover_url, preview_urls, status, rating_avg, rating_count, sales_count, favorites_count, published_at, created_at, shop:shops(id, slug, name, rating_avg, rating_count, plan_id)";
+  "id, shop_id, slug, title, description, price_cents, currency, category, compatible_apps, formats, planner_year, dated, week_start, orientation, hyperlinked, page_count, tags, cover_url, preview_urls, status, rating_avg, rating_count, sales_count, favorites_count, published_at, created_at, shop:shops!inner(id, slug, name, rating_avg, rating_count, plan_id, is_official)";
 
 export class DemoModeError extends Error {
   constructor() {
@@ -38,6 +38,7 @@ export interface SearchParams {
   minRating?: number;
   sort?: SortId;
   shopId?: string;
+  seller?: "originals" | "creators";
   limit?: number;
   page?: number;
 }
@@ -71,6 +72,8 @@ export async function searchProducts(p: SearchParams): Promise<{ items: Product[
       if (p.maxPrice != null && x.price_cents > p.maxPrice) return false;
       if (p.minRating && x.rating_avg < p.minRating) return false;
       if (p.shopId && x.shop_id !== p.shopId) return false;
+      if (p.seller === "originals" && !x.shop?.is_official) return false;
+      if (p.seller === "creators" && x.shop?.is_official) return false;
       return true;
     });
     items = sortDemo(items, p.sort);
@@ -87,6 +90,7 @@ export async function searchProducts(p: SearchParams): Promise<{ items: Product[
   if (p.maxPrice != null) query = query.lte("price_cents", p.maxPrice);
   if (p.minRating) query = query.gte("rating_avg", p.minRating);
   if (p.shopId) query = query.eq("shop_id", p.shopId);
+  if (p.seller) query = query.eq("shop.is_official", p.seller === "originals");
   switch (p.sort) {
     case "bestselling": query = query.order("sales_count", { ascending: false }); break;
     case "rating": query = query.order("rating_avg", { ascending: false }).order("rating_count", { ascending: false }); break;
@@ -125,7 +129,7 @@ export async function getShop(slug: string): Promise<Shop | null> {
 
 export async function getFeaturedShops(): Promise<Shop[]> {
   if (isDemo) return [...DEMO_SHOPS].sort((a, b) => b.sales_count - a.sales_count);
-  const { data, error } = await db().from("shops").select("*").order("sales_count", { ascending: false }).limit(6);
+  const { data, error } = await db().from("shops").select("*").eq("is_official", false).order("sales_count", { ascending: false }).limit(6);
   if (error) throw error;
   return data as Shop[];
 }

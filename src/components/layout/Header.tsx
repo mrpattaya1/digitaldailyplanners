@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Heart, LayoutDashboard, Library, LogOut, Moon, Search, Store, Sun, User } from "lucide-react";
+import { BadgeCheck, Heart, LayoutDashboard, Library, LogOut, Moon, Search, Store, Sun, User } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES } from "@/data/catalog";
@@ -101,7 +101,11 @@ export function Header() {
       </div>
       <div className="container pb-3 md:hidden"><SearchBar /></div>
       <nav aria-label="Categories" className="container scrollbar-none flex gap-1 overflow-x-auto pb-2 text-sm">
-        {CATEGORIES.slice(0, 10).map((c) => (
+        <NavLink to="/originals"
+          className={({ isActive }) => cn("flex shrink-0 items-center gap-1 rounded-full bg-foreground px-3 py-1.5 font-semibold text-background transition hover:opacity-90", isActive && "ring-2 ring-primary ring-offset-2 ring-offset-background")}>
+          <BadgeCheck className="h-3.5 w-3.5" /> Originals
+        </NavLink>
+        {CATEGORIES.slice(0, 9).map((c) => (
           <NavLink key={c.slug} to={`/c/${c.slug}`}
             className={({ isActive }) => cn("shrink-0 rounded-full px-3 py-1.5 font-medium text-foreground/80 transition hover:bg-muted hover:text-foreground", isActive && "bg-muted text-foreground")}>
             {c.name}

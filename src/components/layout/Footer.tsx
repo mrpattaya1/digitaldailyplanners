@@ -12,10 +12,11 @@ export function Footer() {
             <span className="font-display text-xl font-semibold">Digital Daily Planners</span>
           </div>
           <p className="max-w-xs text-sm text-muted-foreground">
-            The marketplace for digital planners, journals, stickers and templates made by independent creators. Instant downloads, secure checkout.
+            Digital planners, journals and stickers: shop our Originals or discover independent creators. Instant downloads, secure checkout.
           </p>
         </div>
-        <FooterCol title="Shop" links={CATEGORIES.slice(0, 6).map((c) => ({ to: `/c/${c.slug}`, label: c.name }))} />
+        <FooterCol title="Shop" links={[{ to: "/originals", label: "Our Originals" }, { to: "/search?by=creators", label: "Independent creators" },
+          ...CATEGORIES.slice(0, 5).map((c) => ({ to: `/c/${c.slug}`, label: c.name }))]} />
         <FooterCol title="Sell" links={[
           { to: "/sell", label: "Sell your planners" },
           { to: "/pricing", label: "Seller pricing" },

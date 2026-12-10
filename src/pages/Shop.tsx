@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BadgeCheck, Download } from "lucide-react";
 import { Seo, breadcrumbLd } from "@/components/layout/Seo";
@@ -16,6 +16,7 @@ export default function Shop() {
 
   if (isLoading) return <div className="container py-10"><Skeleton className="h-48 w-full" /></div>;
   if (!shop) return <NotFound />;
+  if (shop.is_official) return <Navigate to="/originals" replace />;
 
   const path = `/shop/${shop.slug}`;
   return (

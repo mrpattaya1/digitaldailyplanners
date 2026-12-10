@@ -22,6 +22,7 @@ export interface Shop {
   banner_url: string | null;
   plan_id: PlanId;
   payouts_enabled: boolean;
+  is_official?: boolean;
   rating_avg: number;
   rating_count: number;
   sales_count: number;
@@ -57,7 +58,7 @@ export interface Product {
   favorites_count: number;
   published_at: string | null;
   created_at: string;
-  shop?: Pick<Shop, "id" | "slug" | "name" | "rating_avg" | "rating_count" | "plan_id">;
+  shop?: Pick<Shop, "id" | "slug" | "name" | "rating_avg" | "rating_count" | "plan_id" | "is_official">;
 }
 
 export interface ProductFile {

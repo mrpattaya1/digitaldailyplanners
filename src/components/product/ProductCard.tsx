@@ -5,6 +5,7 @@ import { cn, formatPrice } from "@/lib/utils";
 import { Stars } from "@/components/ui/misc";
 import { useFavorites } from "@/hooks/useFavorites";
 import { PlannerCover } from "./PlannerCover";
+import { OriginalsBadge } from "@/components/OriginalsBadge";
 
 export function ProductImage({ product, className }: { product: Product; className?: string }) {
   return product.cover_url ? (
@@ -34,8 +35,9 @@ export function ProductCard({ product }: { product: Product }) {
               {product.price_cents === 0 ? "Free" : formatPrice(product.price_cents)}
             </span>
           </div>
-          <p className="truncate text-xs text-muted-foreground">{product.shop?.name}</p>
+          <p className="truncate text-xs text-muted-foreground">{product.shop?.is_official ? "Digital Daily Planners" : product.shop?.name}</p>
           <div className="flex flex-wrap gap-1 pt-0.5">
+            {product.shop?.is_official && <OriginalsBadge />}
             {bestseller && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-accent-foreground">Bestseller</span>}
             <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium">Instant download</span>
           </div>

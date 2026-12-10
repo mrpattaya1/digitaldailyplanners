@@ -11,7 +11,7 @@ Deno.serve(handler(async (req) => {
 
   const { data: p } = await db
     .from("products")
-    .select("id, slug, title, price_cents, currency, status, cover_url, shop_id, shops!inner(id, owner_id, name, plan_id, payouts_enabled, plans!inner(commission_bps))")
+    .select("id, slug, title, price_cents, currency, status, cover_url, shop_id, shops!inner(id, owner_id, name, plan_id, payouts_enabled, is_official, plans!inner(commission_bps))")
     .eq("id", productId)
     .maybeSingle();
   // deno-lint-ignore no-explicit-any
@@ -33,12 +33,19 @@ Deno.serve(handler(async (req) => {
     return json(req, { free: true, redirect: "/library" });
   }
 
-  const { data: billing } = await db.from("shop_billing").select("stripe_account_id").eq("shop_id", product.shop_id).maybeSingle();
-  if (!billing?.stripe_account_id || !(await transfersActive(billing.stripe_account_id))) {
-    throw new HttpError(409, "This seller hasn't finished setting up payouts yet. Please check back soon.");
+  // Originals (the platform's own store) are charged directly to the platform account.
+  // Marketplace products use a destination charge: the seller is paid, the platform keeps its fee.
+  const official = product.shops.is_official === true;
+  let destination: string | null = null;
+  if (!official) {
+    const { data: billing } = await db.from("shop_billing").select("stripe_account_id").eq("shop_id", product.shop_id).maybeSingle();
+    if (!billing?.stripe_account_id || !(await transfersActive(billing.stripe_account_id))) {
+      throw new HttpError(409, "This seller hasn't finished setting up payouts yet. Please check back soon.");
+    }
+    destination = billing.stripe_account_id;
   }
 
-  const fee = platformFeeCents(product.price_cents, product.shops.plans.commission_bps);
+  const fee = official ? product.price_cents : platformFeeCents(product.price_cents, product.shops.plans.commission_bps);
   const { data: order, error } = await db.from("orders").insert({
     buyer_id: user.id, product_id: productId, shop_id: product.shop_id, amount_cents: product.price_cents,
     platform_fee_cents: fee, currency: product.currency, product_title: product.title, status: "pending",
@@ -57,16 +64,14 @@ Deno.serve(handler(async (req) => {
         unit_amount: product.price_cents,
         product_data: {
           name: product.title.slice(0, 250),
-          description: `Digital download from ${product.shops.name}`,
+          description: official ? "Digital download · Digital Daily Planners Originals" : `Digital download from ${product.shops.name}`,
           ...(product.cover_url ? { images: [product.cover_url] } : {}),
         },
       },
     }],
-    payment_intent_data: {
-      application_fee_amount: fee,
-      transfer_data: { destination: billing.stripe_account_id },
-      metadata: { order_id: order.id },
-    },
+    payment_intent_data: destination
+      ? { application_fee_amount: fee, transfer_data: { destination }, metadata: { order_id: order.id } }
+      : { metadata: { order_id: order.id } },
     metadata: { kind: "purchase", order_id: order.id },
     success_url: `${base}/library?order=${order.id}`,
     cancel_url: `${base}/listing/${product.slug}`,

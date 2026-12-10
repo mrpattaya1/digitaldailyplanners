@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, BadgeCheck, Download, Lock, Sparkles } from "lucide-react";
+import { ArrowRight, BadgeCheck, Download, Lock, Sparkles, Store } from "lucide-react";
 import { Seo, faqLd } from "@/components/layout/Seo";
 import { ProductGrid } from "@/components/product/ProductCard";
 import { PlannerCover } from "@/components/product/PlannerCover";
@@ -26,21 +26,23 @@ const ORG_LD = [
     name: "Digital Daily Planners",
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.svg`,
-    description: "A marketplace where independent creators sell digital planners, journals, stickers, Notion and Canva templates.",
+    description: "Digital Daily Planners designs hyperlinked digital planners, journals and stickers (the Originals collection) and runs a marketplace where independent creators sell their own digital planners.",
   },
   faqLd(BUYER_FAQ),
 ];
 
 export default function Home() {
-  const trending = useQuery({ queryKey: ["home", "trending"], queryFn: () => searchProducts({ sort: "bestselling", limit: 8 }) });
+  const originals = useQuery({ queryKey: ["home", "originals"], queryFn: () => searchProducts({ seller: "originals", sort: "bestselling", limit: 8 }) });
+  const trending = useQuery({ queryKey: ["home", "trending"], queryFn: () => searchProducts({ seller: "creators", sort: "bestselling", limit: 8 }) });
+  const heroCovers = (originals.data?.items ?? []).filter((p) => p.cover_url).slice(0, 4);
   const fresh = useQuery({ queryKey: ["home", "new2027"], queryFn: () => searchProducts({ q: "2027", sort: "rating", limit: 4 }) });
   const shops = useQuery({ queryKey: ["home", "shops"], queryFn: getFeaturedShops });
 
   return (
     <>
       <Seo
-        title="Digital Daily Planners — Buy & Sell Digital Planners for GoodNotes, Notability & More"
-        description="Shop hyperlinked 2027 digital planners, journals, stickers, Notion and Canva templates from independent creators. Instant downloads. Sellers keep up to 100% of each sale."
+        title="Digital Planners for GoodNotes, Notability & iPad | Digital Daily Planners"
+        description="Hyperlinked 2027 digital planners, budget planners, journals and stickers. Shop our Originals or discover independent creators. Instant download. Designers can sell their own planners too."
         path="/"
         jsonLd={ORG_LD}
       />
@@ -51,18 +53,18 @@ export default function Home() {
         <div className="container relative grid items-center gap-10 py-10 md:grid-cols-[1.05fr_1fr] md:py-16">
           <div className="animate-fade-up space-y-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
-              <Sparkles className="h-3.5 w-3.5" /> 2027 planners are here
+              <Sparkles className="h-3.5 w-3.5" /> Digital planners · 2027 collection
             </span>
             <h1 className="text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl">
               Plan beautifully. <br />
               <em className="font-normal text-primary">Write by hand,</em> on your tablet.
             </h1>
             <p className="max-w-lg text-lg text-muted-foreground">
-              Hyperlinked digital planners, journals, stickers and templates from independent creators. They work in GoodNotes, Notability, Samsung Notes and more.
+              Hyperlinked digital planners, journals and stickers for GoodNotes, Notability and Samsung Notes. Shop our own Originals or discover planners from independent creators.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg"><Link to="/c/digital-planners">Shop planners <ArrowRight /></Link></Button>
-              <Button asChild size="lg" variant="outline"><Link to="/sell">Start selling</Link></Button>
+              <Button asChild size="lg"><Link to="/originals">Shop Originals <ArrowRight /></Link></Button>
+              <Button asChild size="lg" variant="outline"><Link to="/search?by=creators">Browse creators</Link></Button>
             </div>
             <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-1.5"><Download className="h-4 w-4 text-secondary" /> Instant download</li>
@@ -71,11 +73,17 @@ export default function Home() {
             </ul>
           </div>
           <div className="relative mx-auto grid w-full max-w-md grid-cols-2 gap-4 md:max-w-none" aria-hidden>
-            {["hero-a", "hero-b", "hero-c", "hero-d"].map((s, i) => (
-              <div key={s} className={`overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 ${i % 2 ? "translate-y-8" : ""}`}>
-                <PlannerCover seed={s} title={["Daily Planner", "Budget Planner", "Sticker Book", "Wellness Journal"][i]} year={i === 0 ? 2027 : null} category={i === 2 ? "stickers" : undefined} className="aspect-square w-full" />
-              </div>
-            ))}
+            {heroCovers.length === 4
+              ? heroCovers.map((p, i) => (
+                  <Link key={p.id} to={`/listing/${p.slug}`} tabIndex={-1} className={`overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 ${i % 2 ? "translate-y-8" : ""}`}>
+                    <img src={p.cover_url!} alt="" className="aspect-square w-full object-cover" width={400} height={400} />
+                  </Link>
+                ))
+              : ["hero-a", "hero-b", "hero-c", "hero-d"].map((s, i) => (
+                  <div key={s} className={`overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5 ${i % 2 ? "translate-y-8" : ""}`}>
+                    <PlannerCover seed={s} title={["Daily Planner", "Budget Planner", "Sticker Book", "Wellness Journal"][i]} year={i === 0 ? 2027 : null} category={i === 2 ? "stickers" : undefined} className="aspect-square w-full" />
+                  </div>
+                ))}
           </div>
         </div>
       </section>
@@ -93,12 +101,45 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trending — or a launch invitation while the marketplace is empty */}
+      {/* Originals — the platform's own collection */}
+      {(originals.isLoading || (originals.data?.items.length ?? 0) > 0) && (
+        <section className="container py-10" aria-labelledby="orig-h">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary"><BadgeCheck className="h-4 w-4" /> Official collection</p>
+              <h2 id="orig-h" className="text-3xl font-semibold">Digital Daily Planners Originals</h2>
+              <p className="text-muted-foreground">Designed in-house, hyperlinked page by page and tested in the apps you use.</p>
+            </div>
+            <Link to="/originals" className="hidden shrink-0 text-sm font-semibold underline-offset-4 hover:underline sm:block">See all Originals</Link>
+          </div>
+          <ProductGrid products={originals.data?.items ?? []} loading={originals.isLoading} />
+        </section>
+      )}
+
+      {/* Two ways to shop */}
+      <section className="container py-6" aria-label="Two ways to shop">
+        <div className="grid gap-4 md:grid-cols-2">
+          <Link to="/originals" className="group rounded-[1.75rem] bg-foreground p-7 text-background transition hover:-translate-y-0.5">
+            <BadgeCheck className="h-7 w-7 text-primary" />
+            <h3 className="mt-3 text-2xl font-semibold">Our Originals</h3>
+            <p className="mt-1 opacity-80">Complete, carefully tested planners from the Digital Daily Planners studio.</p>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold">Shop Originals <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+          </Link>
+          <Link to="/search?by=creators" className="group rounded-[1.75rem] border-2 bg-card p-7 transition hover:-translate-y-0.5">
+            <Store className="h-7 w-7 text-primary" />
+            <h3 className="mt-3 text-2xl font-semibold">Independent creators</h3>
+            <p className="mt-1 text-muted-foreground">Unique styles and niche planners from designers who sell on our marketplace.</p>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold">Browse creators <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Creator products — or a launch invitation while the marketplace is empty */}
       {!trending.isLoading && !trending.data?.items.length ? (
         <section className="container py-10">
           <div className="rounded-[2rem] border-2 border-dashed p-8 text-center md:p-12">
-            <p className="text-sm font-bold uppercase tracking-widest text-primary">Now open for creators</p>
-            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">Be one of our first sellers</h2>
+            <p className="text-sm font-bold uppercase tracking-widest text-primary">Creator marketplace · now open</p>
+            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">Be one of our first creators</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
               We're opening the doors. Open your shop free today, list your planners, and get featured as a founding creator.
             </p>
@@ -109,10 +150,10 @@ export default function Home() {
       <section className="container py-10" aria-labelledby="trend-h">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 id="trend-h" className="text-3xl font-semibold">Trending right now</h2>
-            <p className="text-muted-foreground">The planners shoppers can't stop downloading.</p>
+            <h2 id="trend-h" className="text-3xl font-semibold">From independent creators</h2>
+            <p className="text-muted-foreground">Popular planners from designers on our marketplace.</p>
           </div>
-          <Link to="/search?sort=bestselling" className="hidden shrink-0 text-sm font-semibold underline-offset-4 hover:underline sm:block">See all</Link>
+          <Link to="/search?by=creators&sort=bestselling" className="hidden shrink-0 text-sm font-semibold underline-offset-4 hover:underline sm:block">See all</Link>
         </div>
         <ProductGrid products={trending.data?.items ?? []} loading={trending.isLoading} />
       </section>

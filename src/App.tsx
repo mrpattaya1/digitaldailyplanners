@@ -14,6 +14,7 @@ import NotFound from "@/pages/NotFound";
 const Search = lazy(() => import("@/pages/Search"));
 const Listing = lazy(() => import("@/pages/Listing"));
 const Shop = lazy(() => import("@/pages/Shop"));
+const Originals = lazy(() => import("@/pages/Originals"));
 const Sell = lazy(() => import("@/pages/Sell"));
 const Auth = lazy(() => import("@/pages/Auth"));
 const UpdatePassword = lazy(() => import("@/pages/UpdatePassword"));
@@ -52,6 +53,7 @@ const router = createBrowserRouter([
       { path: "/c/:category", element: s(<Search />) },
       { path: "/listing/:slug", element: s(<Listing />) },
       { path: "/shop/:slug", element: s(<Shop />) },
+      { path: "/originals", element: s(<Originals />) },
       { path: "/sell", element: s(<Sell />) },
       { path: "/pricing", element: s(<Sell pricingOnly />) },
       { path: "/auth", element: s(<Auth />) },

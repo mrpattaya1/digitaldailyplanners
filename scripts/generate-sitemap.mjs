@@ -12,6 +12,7 @@ const guides = [...readFileSync(new URL("../src/data/guides.ts", import.meta.url
 
 const urls = [
   { loc: "/", priority: "1.0", changefreq: "daily" },
+  { loc: "/originals", priority: "1.0", changefreq: "daily" },
   { loc: "/sell", priority: "0.9", changefreq: "weekly" },
   { loc: "/pricing", priority: "0.8", changefreq: "monthly" },
   { loc: "/search", priority: "0.7", changefreq: "daily" },

@@ -14,6 +14,7 @@ import { isDemo } from "@/integrations/supabase/client";
 import { callFunction, getProduct, getReviews, searchProducts } from "@/lib/api";
 import { cn, formatPrice, SITE_URL } from "@/lib/utils";
 import NotFound from "./NotFound";
+import { OriginalsBadge, ORIGINALS_NAME } from "@/components/OriginalsBadge";
 
 export default function Listing() {
   const { slug = "" } = useParams();
@@ -45,6 +46,9 @@ export default function Listing() {
   const isFav = fav.isFavorite(product.id);
   const isLink = product.formats.some((f) => f.endsWith("-link"));
   const path = `/listing/${product.slug}`;
+  const official = !!product.shop?.is_official;
+  const sellerName = official ? ORIGINALS_NAME : product.shop?.name;
+  const sellerHref = official ? "/originals" : `/shop/${product.shop?.slug}`;
 
   async function buy() {
     if (isDemo) return toast("Demo preview", { description: "Checkout goes live once Supabase and Stripe are connected." });
@@ -72,7 +76,7 @@ export default function Listing() {
     image: product.cover_url ? [product.cover_url, ...product.preview_urls] : [`${SITE_URL}/og-image.png`],
     sku: product.id,
     category: cat?.name,
-    brand: { "@type": "Brand", name: product.shop?.name },
+    brand: { "@type": "Brand", name: official ? "Digital Daily Planners" : product.shop?.name },
     offers: {
       "@type": "Offer",
       url: `${SITE_URL}${path}`,
@@ -80,7 +84,7 @@ export default function Listing() {
       price: (product.price_cents / 100).toFixed(2),
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
-      seller: { "@type": "Organization", name: product.shop?.name },
+      seller: { "@type": "Organization", name: official ? "Digital Daily Planners" : product.shop?.name },
     },
     ...(product.rating_count > 0 && {
       aggregateRating: { "@type": "AggregateRating", ratingValue: Number(product.rating_avg).toFixed(1), reviewCount: product.rating_count },
@@ -98,7 +102,7 @@ export default function Listing() {
     <>
       <Seo
         title={product.title}
-        description={`${product.title} by ${product.shop?.name}. ${product.compatible_apps.slice(0, 4).join(", ")} compatible. ${product.price_cents ? formatPrice(product.price_cents) : "Free"} · instant download.`}
+        description={`${product.title} by ${sellerName}. ${product.compatible_apps.slice(0, 4).join(", ")} compatible. ${product.price_cents ? formatPrice(product.price_cents) : "Free"} · instant download.`}
         path={path}
         image={product.cover_url ?? undefined}
         type="product"
@@ -133,11 +137,14 @@ export default function Listing() {
 
           {/* Buy box */}
           <div className="space-y-5">
-            {product.sales_count > 2000 && <Badge tone="primary">Bestseller · {product.sales_count.toLocaleString()} sales</Badge>}
+            <div className="flex flex-wrap gap-2">
+              {official && <OriginalsBadge size="md" />}
+              {product.sales_count > 2000 && <Badge tone="primary">Bestseller · {product.sales_count.toLocaleString()} sales</Badge>}
+            </div>
             <p className="text-3xl font-bold">{product.price_cents === 0 ? "Free" : formatPrice(product.price_cents)}</p>
             <h1 className="font-sans text-xl font-medium leading-snug tracking-normal md:text-2xl">{product.title}</h1>
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <Link to={`/shop/${product.shop?.slug}`} className="font-semibold underline underline-offset-4 hover:text-primary">{product.shop?.name}</Link>
+              <Link to={sellerHref} className="font-semibold underline underline-offset-4 hover:text-primary">{sellerName}</Link>
               <a href="#reviews" className="flex items-center gap-1.5"><Stars value={product.rating_avg} count={product.rating_count} /></a>
             </div>
 
@@ -156,6 +163,7 @@ export default function Listing() {
             <ul className="space-y-3 rounded-2xl bg-muted/60 p-5 text-sm">
               <li className="flex gap-3"><Download className="mt-0.5 h-4 w-4 shrink-0 text-secondary" /> <span><b>Instant digital download.</b> Your files are ready in your Library right after checkout.</span></li>
               <li className="flex gap-3"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-secondary" /> <span><b>Secure checkout</b> with Stripe. Cards, Apple Pay and Google Pay are accepted.</span></li>
+              {official && <li className="flex gap-3"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-secondary" /> <span><b>An official Original,</b> designed, tested and supported by the Digital Daily Planners team.</span></li>}
               <li className="flex gap-3"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-secondary" /> <span><b>Help guarantee.</b> If a file is broken or not as described, we'll make it right.</span></li>
               <li className="flex gap-3"><RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-secondary" /> <span>Seller updates appear in your Library automatically.</span></li>
             </ul>
@@ -229,8 +237,8 @@ export default function Listing() {
         {(more.data?.items.filter((p) => p.id !== product.id).length ?? 0) > 0 && (
           <section className="mt-16" aria-labelledby="more-h">
             <div className="mb-6 flex items-end justify-between">
-              <h2 id="more-h" className="text-2xl font-semibold">More from {product.shop?.name}</h2>
-              <Link to={`/shop/${product.shop?.slug}`} className="text-sm font-semibold hover:underline">Visit shop</Link>
+              <h2 id="more-h" className="text-2xl font-semibold">More from {sellerName}</h2>
+              <Link to={sellerHref} className="text-sm font-semibold hover:underline">{official ? "See all Originals" : "Visit shop"}</Link>
             </div>
             <ProductGrid products={more.data!.items.filter((p) => p.id !== product.id).slice(0, 4)} />
           </section>

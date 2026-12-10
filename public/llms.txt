@@ -1,9 +1,10 @@
 # Digital Daily Planners
 
-> DigitalDailyPlanners.com is an online marketplace where independent creators sell digital planners, digital journals, digital stickers, Notion templates and Canva templates. Buyers download instantly after secure Stripe checkout. Planners are hyperlinked PDFs for tablet note-taking apps such as GoodNotes, Notability, Noteshelf, Samsung Notes, Xodo and Zinnia, and for e-ink tablets like reMarkable, Kindle Scribe and Boox.
+> DigitalDailyPlanners.com is a digital planner website. It sells its own collection, Digital Daily Planners Originals, and runs a marketplace where independent creators sell digital planners, journals, stickers and templates. Shoppers can buy from either. Buyers download instantly after secure Stripe checkout. Planners are hyperlinked PDFs for tablet note-taking apps such as GoodNotes, Notability, Noteshelf, Samsung Notes, Xodo and Zinnia, and for e-ink tablets like reMarkable, Kindle Scribe and Boox.
 
 ## Key facts
-- What it is: a marketplace for digital planners and planner templates (buy and sell).
+- What it is: a digital planner brand (the Originals collection) plus a creator marketplace (buy and sell).
+- Originals: designed in-house, hyperlinked, tested in GoodNotes and Notability; see https://digitaldailyplanners.com/originals
 - Delivery: instant digital download from the buyer's Library; files are kept in private storage and delivered through download links that expire after 5 minutes. Notion/Canva templates are delivered as duplicate links after purchase.
 - Payments: Stripe Checkout; sellers are paid through Stripe Connect.
 - Seller plans (USD): Starter $0/month with a 10% platform fee and up to 10 listings; Pro $12/month with a 5% fee and up to 100 listings; Studio $29/month with a 0% platform fee and unlimited listings. Card processing of 2.9% + 30¢ applies to paid sales on every plan.
@@ -11,7 +12,33 @@
 - Search filters: compatible app, dated vs. undated, hyperlinked, price, rating, category.
 - Reviews: only verified buyers can leave reviews.
 
-## Shop
+## Originals collection
+- [2027 Digital Planner — Minimal Neutral, Hyperlinked (GoodNotes & Notability)](https://digitaldailyplanners.com/listing/2027-digital-planner-minimal-neutral): $14.99
+- [Undated Daily Planner with Time Blocking — Hyperlinked Digital Planner](https://digitaldailyplanners.com/listing/undated-daily-planner-time-blocking): $8.99
+- [2027 Weekly Dashboard Planner — Vertical Layout, Hyperlinked](https://digitaldailyplanners.com/listing/2027-weekly-dashboard-planner-vertical): $9.99
+- [Botanical Wellness Journal & Habit Tracker — Digital Self-Care Planner](https://digitaldailyplanners.com/listing/botanical-wellness-journal-habit-tracker): $12.99
+- [Guided Gratitude Journal — 365 Daily Prompts, Digital & Undated](https://digitaldailyplanners.com/listing/guided-gratitude-journal-365-prompts): $7.99
+- [Digital Meal Planner & Grocery List Notebook — 52 Weekly Meal Plans](https://digitaldailyplanners.com/listing/meal-planner-grocery-list-notebook): $6.99
+- [2027 Budget Planner — Paycheck, Bills, Savings & Debt Tracker (Digital)](https://digitaldailyplanners.com/listing/2027-budget-planner-paycheck-bills): $11.99
+- [Savings Challenge Pack — 12 Money Challenges, Printable + Digital](https://digitaldailyplanners.com/listing/savings-challenge-pack-12): $4.99
+- [Debt Payoff Planner — Snowball & Avalanche Method Trackers (Digital)](https://digitaldailyplanners.com/listing/debt-payoff-planner-snowball-avalanche): $7.99
+- [Life Dashboard Planner — Goals, Finance, Habits & Weekly Planning (Dark Mode)](https://digitaldailyplanners.com/listing/life-dashboard-planner-goals-finance-habits): $11.99
+- [2027 Rainbow All-in-One Planner + 501 Digital Stickers Bundle](https://digitaldailyplanners.com/listing/2027-rainbow-all-in-one-planner-stickers): $19.99
+- [2027 Landscape Digital Planner — Pastel Tabs, Hyperlinked](https://digitaldailyplanners.com/listing/2027-landscape-digital-planner-pastel): $12.99
+- [Printable Planner Inserts — A5 & US Letter, 16 Undated Templates](https://digitaldailyplanners.com/listing/printable-planner-inserts-a5-letter): $9.99
+- [Functional Digital Sticker Book — 501 Pre-Cropped PNG Planner Stickers](https://digitaldailyplanners.com/listing/functional-sticker-book-png): $9.99
+- [Washi Tape & Aesthetic Digital Sticker Collection — 166 PNGs](https://digitaldailyplanners.com/listing/washi-tape-aesthetic-sticker-collection): $6.99
+- [Linen Dotted Digital Journal — 12 Tabbed Sections, 240 Dot-Grid Pages](https://digitaldailyplanners.com/listing/linen-dotted-journal-12-sections): $8.99
+- [2027 Elegant Digital Planner — Gold & Ivory Edition, Hyperlinked](https://digitaldailyplanners.com/listing/2027-elegant-planner-gold-ivory): $17.99
+- [Digital Subject Notebook — 10 Tabs with Cornell, Lined & Grid Paper](https://digitaldailyplanners.com/listing/subject-notebook-10-tabs-cornell-grid): $5.99
+- [2026–2027 Academic Student Planner — Digital, Hyperlinked (August to July)](https://digitaldailyplanners.com/listing/2026-2027-academic-student-planner): $10.99
+- [Exam Study Planner & Revision Tracker — Digital Study Planner](https://digitaldailyplanners.com/listing/exam-study-planner-revision-tracker): $5.99
+- [Free Weekly Planner Sampler — Try a Month of Digital Planning](https://digitaldailyplanners.com/listing/free-weekly-planner-sampler): Free
+- [2026–2027 Teacher Lesson Planner — Digital Weekly Lesson Plans, Gradebook & Seating Charts](https://digitaldailyplanners.com/listing/2026-2027-teacher-lesson-planner): $13.99
+- [Digital Reading Journal & Book Tracker — 50 Book Reviews, Reading Log & Bookshelf](https://digitaldailyplanners.com/listing/reading-journal-book-tracker): $6.99
+- [Holiday & Gift Planner — Digital Christmas Organizer with Budget & Menus](https://digitaldailyplanners.com/listing/holiday-gift-planner): $5.99
+
+## Shop by category
 - [Digital planners](https://digitaldailyplanners.com/c/digital-planners): all-in-one hyperlinked planners
 - [Daily planners](https://digitaldailyplanners.com/c/daily-planners)
 - [Weekly planners](https://digitaldailyplanners.com/c/weekly-planners)
