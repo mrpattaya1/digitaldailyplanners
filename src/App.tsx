@@ -31,6 +31,7 @@ const ListingEditor = lazy(() => import("@/pages/dashboard/ListingEditor"));
 const Payouts = lazy(() => import("@/pages/dashboard/Payouts"));
 const Plan = lazy(() => import("@/pages/dashboard/Plan"));
 const ShopSettings = lazy(() => import("@/pages/dashboard/ShopSettings"));
+const ImportKit = lazy(() => import("@/pages/dashboard/ImportKit"));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1, refetchOnWindowFocus: false } },
@@ -68,6 +69,7 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: s(<Overview />) },
           { path: "listings", element: s(<Listings />) },
+          { path: "listings/import", element: s(<ImportKit />) },
           { path: "listings/:id", element: s(<ListingEditor />) },
           { path: "payouts", element: s(<Payouts />) },
           { path: "plan", element: s(<Plan />) },

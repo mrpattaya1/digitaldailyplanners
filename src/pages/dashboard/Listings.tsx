@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Pencil, Plus } from "lucide-react";
+import { PackageOpen, Pencil, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge, Card, EmptyState } from "@/components/ui/misc";
 import { ProductImage } from "@/components/product/ProductCard";
@@ -22,7 +22,10 @@ export default function Listings() {
           <h1 className="text-3xl font-semibold">Listings</h1>
           {plan && <p className="text-sm text-muted-foreground">{live} of {plan.max_listings ?? "unlimited"} live listings on {plan.name}. {plan.max_listings && live >= plan.max_listings && <Link to="/dashboard/plan" className="font-semibold text-primary underline">Upgrade for more</Link>}</p>}
         </div>
-        <Button asChild><Link to="/dashboard/listings/new"><Plus /> New listing</Link></Button>
+        <div className="flex gap-2">
+          <Button asChild variant="outline"><Link to="/dashboard/listings/import"><PackageOpen /> Import kit</Link></Button>
+          <Button asChild><Link to="/dashboard/listings/new"><Plus /> New listing</Link></Button>
+        </div>
       </div>
       {!isLoading && !data.length ? (
         <EmptyState title="No listings yet">Add your first planner. It takes about 3 minutes.</EmptyState>
